@@ -12,4 +12,14 @@ model User {
   password      String?
   emailVerified DateTime?
   image         String?
+  role          String    @default("USER")
+  blogs         Blog[]
+}
+
+model Blog {
+  id       String @id @default(cuid())
+  title    String
+  content  String
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id])
 }

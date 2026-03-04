@@ -9,7 +9,7 @@ export async function POST(req: Request) {
     if (!email || !password) {
       return NextResponse.json(
         { error: "Email and password are required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     if (existingUser) {
       return NextResponse.json(
         { error: "User already exists" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -34,14 +34,17 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json(
-      { message: "User created successfully", user: { id: user.id, email: user.email } },
-      { status: 201 }
+      {
+        message: "User created successfully",
+        user: { id: user.id, email: user.email },
+      },
+      { status: 201 },
     );
   } catch (error) {
     console.error("Registration error:", error);
     return NextResponse.json(
       { error: "An error occurred during registration" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
