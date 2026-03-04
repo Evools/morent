@@ -13,7 +13,7 @@ export default function Header() {
         <div className="flex items-center gap-8 w-full max-w-2xl">
           <Link
             href="/"
-            className="text-blue-600 text-3xl font-bold tracking-tight shrink-0"
+            className="text-blue-600 text-3xl font-bold tracking-tight shrink-0 cursor-pointer"
           >
             MORENT
           </Link>
@@ -51,7 +51,7 @@ export default function Header() {
             <Settings size={20} />
           </Button>
 
-          <div className="ml-2 cursor-pointer transition-transform hover:scale-105">
+          <div className="ml-2 cursor-pointer transition-transform">
             <Image
               src="/avatar.webp"
               alt="User Avatar"
